@@ -1,0 +1,275 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Horizon</title>
+    <style type="text/css">
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        .bodycube{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            background:#050505;
+        }
+        .cube{
+            position:relative;
+            width:300px;
+            height:300px;
+            transform-style:preserve-3d;
+            animation: animate 4s linear infinite;
+        }
+        @keyframes animate{
+            0% {
+                transform: rotateX(-30deg) rotateY(0deg);
+            }
+            100% {
+                transform: rotateX(-30deg) rotateY(360deg);
+            }
+        }
+        .cube div {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+            .cube div span {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background:linear-gradient(#151515,#0094ff);
+                transform:rotateY(calc(90deg * var(--i))) translateZ(150px);
+
+            }
+        .top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background:#222;
+            transform:rotateX(90deg) translateZ(150px);
+        }
+            .top::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 300px;
+                height: 300px;
+                background: #0094ff;
+                transform: translateZ(-380px);
+                filter: blur(20px);
+                box-shadow: 0 0 120px rgba(60,90,255,0.2),
+                    0 0 200px rgba(60,90,255,0.4),
+                    0 0 300px rgba(60,90,255,0.6),
+                    0 0 400px rgba(60,90,255,0.8),
+                    0 0 500px rgba(60,90,255,1)
+            }
+        :root {
+            --cb: #a2fcff;
+            --cid: #94fe43;
+            --ctx: #171b83;
+        }
+
+        .divbody {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 50px;
+            background:var(--cb);
+        }
+        body {
+            background: var(--cb);
+        }
+        .navegator {
+            background: #FFF;
+            width: 400px;
+            height: 70px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+        }
+
+            .navegator ul {
+                display: flex;
+                width: 350px;
+            }
+
+                .navegator ul li {
+                    position: relative;
+                    list-style: none;
+                    width: 70px;
+                    height: 70px;
+                    z-index: 1;
+                }
+
+                    .navegator ul li a {
+                        position: relative;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        text-align: center;
+                        flex-direction: column;
+                        width: 100%;
+                        font-weight: 500;
+                    }
+
+                        .navegator ul li a .icon {
+                            position: relative;
+                            display: block;
+                            line-height: 70px;
+                            font-size: 1.5em;
+                            text-align: center;
+                            transition: 0.5s;
+                            color: var(--ctx);
+                        }
+
+                    .navegator ul li.active a .icon {
+                        transform: translateY(-35px);
+                    }
+
+                    .navegator ul li a .text {
+                        position: absolute;
+                        color: var(--ctx);
+                        font-weight: 400;
+                        font-size: 0.75em;
+                        letter-spacing: 0.05em;
+                        transition: 0.5s;
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+
+                    .navegator ul li.active a .text {
+                        opacity: 1;
+                        transform: translateY(10px);
+                    }
+
+        .indecator {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            top: -63%;
+            background: var(--cid);
+            border-radius: 50%;
+            border: 6px solid var(--cb);
+            transition: 0.5s;
+        }
+
+            .indecator::before {
+                content: '';
+                position: absolute;
+                top: 66%;
+                left: -15px;
+                width: 15px;
+                height: 15px;
+                background: transparent;
+                border-top-right-radius: 15px;
+                box-shadow: 0px -10px 0 0 var(--cb);
+            }
+
+            .indecator::after {
+                content: '';
+                position: absolute;
+                top: 66%;
+                right: -15px;
+                width: 15px;
+                height: 15px;
+                background: transparent;
+                border-top-left-radius: 15px;
+                box-shadow: 0px -10px 0 0 var(--cb);
+            }
+
+        .navegator ul li:nth-child(1).active ~ .indecator {
+            transform: translateX(calc(70px*0));
+        }
+
+        .navegator ul li:nth-child(2).active ~ .indecator {
+            transform: translateX(calc(70px*1));
+        }
+
+        .navegator ul li:nth-child(3).active ~ .indecator {
+            transform: translateX(calc(70px*2));
+        }
+
+        .navegator ul li:nth-child(4).active ~ .indecator {
+            transform: translateX(calc(70px*3));
+        }
+
+        .navegator ul li:nth-child(5).active ~ .indecator {
+            transform: translateX(calc(70px*4));
+        }
+    </style>
+</head>
+<body>
+    <div class="divbody">
+        <div class="navegator">
+            <ul>
+                <li class="list active">
+                    <a href="#">
+                        <span class="icon">
+                            <img src="datay/home.png" />
+                        </span>
+                        <span class="text">Home</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="#cub">
+                        <span class="icon"><img src="datay/home.png" /></span>
+                        <span class="text">Profile</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="#">
+                        <span class="icon"><img src="datay/home.png" /></span>
+                        <span class="text">Revison</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="#">
+                        <span class="icon"><img src="datay/home.png" /></span>
+                        <span class="text">Recovery</span>
+                    </a>
+                </li>
+                <li class="list">
+                    <a href="#">
+                        <span class="icon"><img src="datay/home.png" /></span>
+                        <span class="text">About</span>
+                    </a>
+                </li>
+                <div class="indecator"></div>
+            </ul>
+
+        </div>
+    </div>
+    <script>
+        const list = document.querySelectorAll('.list');
+        function activelink() {
+            list.forEach((item) => item.classList.remove('active'));
+            this.classList.add('active');
+        }
+        list.forEach((item) => item.addEventListener('click', activelink))
+    </script>
+    <div class="bodycube" id="cub">
+        <div class="cube">
+            <div class="top"></div>
+            <div>
+                <span style="--i:0"></span>
+                <span style="--i:1"></span>
+                <span style="--i:2"></span>
+                <span style="--i:3"></span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

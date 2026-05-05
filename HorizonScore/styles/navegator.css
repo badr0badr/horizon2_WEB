@@ -1,0 +1,42 @@
+﻿.about_div {
+    margin: 20px;
+}
+
+    .about_div h4 {
+        font-size: 16px;
+        margin-bottom: 7px;
+        margin-top: 7px;
+        list-style: disc;
+        display: list-item;
+    }
+
+.div_levels {
+    width: 100%;
+    text-align: center;
+    justify-content:center;
+    align-items:center;
+}
+.gridviewedit{
+    text-align:center;
+    align-items:center;
+    justify-content:center;
+}
+    .div_levels table {
+        width: 400px;
+        text-align: right;
+        font-size: 20px;
+        border: solid 2px #000000;
+    }
+
+        .div_levels table td {
+            width: 50%;
+            border: solid 2px #000000;
+            text-align: center
+        }
+
+        .div_levels table th {
+            width: 50%;
+            border: solid 2px #000000;
+            text-align: center;
+            font-size: 25px;
+        }

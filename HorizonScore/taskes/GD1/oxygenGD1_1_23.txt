@@ -1,0 +1,11 @@
+PDF A4 width=595
+PDF A4 hight=842
+
+1266683165
+
+2059275189 ocesen iron
+
+SELECT may_Data.ID, may_Data.HW1, may_Data.DH1, may_Data.NH1 FROM dbo.ST_Data INNER JOIN dbo.may_Data ON dbo.ST_Data.ID = dbo.may_Data.ID WHERE may_Data.ID LIKE '5fe%' AND ST_Data.Class = 'A'
+
+Cmd wifi error "netsh winsock reset"
+Cmd wifi error "netsh int ip reset"

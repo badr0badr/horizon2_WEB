@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+@{
+    string Qans = Response.Cookies["Qans"].Value;
+    string Qnum = Response.Cookies["Qnum"].Value;
+}
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <table style="width: 100%; margin: 20px">
+            @try
+            {
+                for (int i = 1; i <= int.Parse(Qnum); i++)
+                {
+                    if(Qans[]
+            <tr>
+                <td>Q: @i )
+                </td>
+                <td>
+                    <input type="radio" value="A" id="radio@(4 * i - 3)" />
+                </td>
+                <td>
+                    <input type="radio" value="B" id="radio@(4 * i - 2)" />
+                </td>
+                <td>
+                    <input type="radio" value="C" id="radio@(4 * i - 1)" />
+                </td>
+                <td>
+                    <input type="radio" value="D" id="radio@(4 * i)" />
+                </td>
+            </tr>
+              }
+          }
+          catch{}
+    </table>
+</body>
+</html>
